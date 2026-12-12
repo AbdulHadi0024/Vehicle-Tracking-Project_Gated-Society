@@ -1,0 +1,132 @@
+﻿GateSafe VTS — Final Project Structure and Member Contributions
+===============================================================
+
+Member key (from the implementation manuals)
+- Member 1: Omamah Nayab — core entry/gate logic, persistence, and original guard console.
+- Member 2: Bushra Hakim — vehicle, visitor, alert, and validation modules.
+- Member 3: Abdul Hadi — authentication, resident/guard administration, reports, and shared navigation.
+
+The application is the merged Java Swing project in Final Main/GateSafeVTS.3. Project Documentation is packaged beside it under Final Main and is not required to launch the application.
+The member labels below describe the source module or responsibility stated in
+the manuals. Several screens were renamed or combined during final integration;
+where an individual author is not identified by the manuals, the file is marked
+Shared/Final Integration rather than assigning a person without evidence.
+
+Final Main/
+├── Project Documentation/                         Submission documents and contribution references
+│   ├── GateSafe VTS - Detailed Project Report.docx
+│   ├── GateSafe VTS - Module Flow Diagrams.docx
+│   ├── GateSafe VTS - Research Study.docx
+│   ├── GateSafe VTS - Software Guide.docx
+│   ├── GateSafe VTS - Presentation Script.docx
+│   ├── GateSafe VTS - Viva Preparation.docx
+│   ├── GateSafeVTS_Folder_Structure.txt
+│   └── Reference Manuals/                          Three member implementation plans
+└── GateSafeVTS.3/                                  Main application project root
+    ├── README.md                                   Shared / final package instructions
+    ├── logo.jpeg                                   Supplied by the user
+    ├── RUN_GATESAFE.bat                            Shared / final Windows launcher
+    ├── run_gatesafe.ps1                            Shared / final Windows compile and launch script
+    ├── out/                                        Generated Java build output
+    ├── data/                                       Runtime CSV and log storage
+    │   ├── admins.csv                              Abdul Hadi (Member 3) — administrator accounts
+    │   ├── alerts.csv                              Bushra Hakim (Member 2) — security alerts
+    │   ├── guards.csv                              Abdul Hadi (Member 3) — guard profiles and accounts
+    │   ├── Prepareentries.csv                      Omamah Nayab (Member 1) — active entry/exit records
+    │   ├── Preparegates.csv                        Omamah Nayab (Member 1) — active gate records
+    │   ├── residents.csv                           Abdul Hadi (Member 3) — resident profiles and accounts
+    │   ├── system_log.txt                          Bushra Hakim (Member 2) — activity log output
+    │   ├── vehicles.csv                            Bushra Hakim (Member 2) — registered vehicles
+    │   └── visitors.csv                            Bushra Hakim (Member 2) — visitor records
+    └── src/
+        ├── main/
+        │   └── Main.java                           Abdul Hadi (Member 3) — Java Swing application entry point
+        ├── models/                                 Data model classes
+        │   ├── Admin.java                          Abdul Hadi (Member 3)
+        │   ├── Alert.java                          Bushra Hakim (Member 2)
+        │   ├── Entry.java                          Omamah Nayab (Member 1)
+        │   ├── Gate.java                           Omamah Nayab (Member 1)
+        │   ├── Guard.java                          Abdul Hadi (Member 3)
+        │   ├── Resident.java                       Abdul Hadi (Member 3)
+        │   ├── Vehicle.java                        Bushra Hakim (Member 2)
+        │   └── Visitor.java                        Bushra Hakim (Member 2)
+        ├── interfaces/
+        │   ├── Authenticatable.java                Abdul Hadi (Member 3)
+        │   ├── Persistable.java                    Omamah Nayab (Member 1)
+        │   └── Searchable.java                     Bushra Hakim (Member 2)
+        ├── filehandlers/                           CSV and log access
+        │   ├── AdminFileHandler.java               Shared final integration; supports Abdul Hadi's Member 3 admin module
+        │   ├── AlertFileHandler.java               Bushra Hakim (Member 2)
+        │   ├── EntryFileHandler.java               Omamah Nayab (Member 1)
+        │   ├── FileHandler.java                    Abdul Hadi (Member 3; shared base helper)
+        │   ├── GateFileHandler.java                Omamah Nayab (Member 1)
+        │   ├── GuardFileHandler.java               Abdul Hadi (Member 3)
+        │   ├── ResidentFileHandler.java            Abdul Hadi (Member 3)
+        │   ├── VehicleFileHandler.java             Bushra Hakim (Member 2)
+        │   └── VisitorFileHandler.java             Bushra Hakim (Member 2)
+        ├── services/                               Application operations and rules
+        │   ├── AlertService.java                   Bushra Hakim (Member 2)
+        │   ├── AuthService.java                    Abdul Hadi (Member 3)
+        │   ├── EntryService.java                   Omamah Nayab (Member 1)
+        │   ├── GateService.java                    Omamah Nayab (Member 1)
+        │   ├── GuardService.java                   Abdul Hadi (Member 3)
+        │   ├── ReportService.java                  Abdul Hadi (Member 3)
+        │   ├── ResidentService.java                Abdul Hadi (Member 3)
+        │   ├── VehicleService.java                 Bushra Hakim (Member 2)
+        │   └── VisitorService.java                 Bushra Hakim (Member 2)
+        ├── ui/                                     Java Swing screens and styling
+        │   ├── AdminDashboard.java                 Abdul Hadi (Member 3)
+        │   ├── AlertManagementScreen.java          Bushra Hakim (Member 2 module; integrated screen)
+        │   ├── GateManagementScreen.java           Omamah Nayab (gate logic) + Abdul Hadi (admin UI integration)
+        │   ├── GuardManagementScreen.java          Abdul Hadi (Member 3)
+        │   ├── LiveViewScreen.java                 Omamah Nayab (Member 1); empty legacy placeholder
+        │   ├── LoginScreen.java                    Abdul Hadi (Member 3)
+        │   ├── LogEntryScreen.java                 Omamah Nayab (Member 1); older console screen, not used by Swing dashboard
+        │   ├── LogeExitScreen.java                 Omamah Nayab (Member 1); older console screen, not used by Swing dashboard
+        │   ├── ReportScreen.java                   Abdul Hadi (Member 3)
+        │   ├── ResidentManagementScreen.java       Abdul Hadi (Member 3)
+        │   ├── ResidentPortal.java                 Abdul Hadi (Member 3)
+        │   ├── SwingDashboard.java                 Omamah Nayab (guard console base) + Bushra Hakim (integrated visitor/alert features)
+        │   ├── UITheme.java                        Abdul Hadi (Member 3)
+        │   ├── VehicleManagementScreen.java        Bushra Hakim (Member 2 module; integrated screen)
+        │   └── components/
+        │       ├── BrandLogo.java                  Shared / final interface integration; not assigned in the manuals
+        │       ├── FormHints.java                  Shared / final interface integration; not assigned in the manuals
+        │       ├── HeaderComponent.java            Abdul Hadi (Member 3)
+        │       └── SidebarComponent.java           Abdul Hadi (Member 3)
+        └── utils/
+            ├── Constants.java                      Abdul Hadi (Member 3)
+            ├── DateTimeUtil.java                   Omamah Nayab (Member 1)
+            ├── IdGenerator.java                    Omamah Nayab (Member 1)
+            ├── PasswordUtil.java                   Abdul Hadi (Member 3)
+            ├── SystemLogger.java                   Bushra Hakim (Member 2)
+            └── Validator.java                      Bushra Hakim (Member 2)
+
+Accuracy notes
+-------------
+- The manuals describe planned module ownership. Some final screens have
+  different names or combine features; those mappings are identified above.
+- SwingDashboard.java combines the Member 1 guard console base with features
+  from other modules. Visitor handling is a tab in this class; there is no
+  separate VisitorScreen.java in the final source.
+- AlertManagementScreen.java and VehicleManagementScreen.java are the final
+  integrated counterparts of the planned AlertScreen.java and VehicleScreen.java.
+- BlacklistPopup.java and VisitorScreen.java are listed in the Member 2 plan
+  but are not separate files in the final project; their functionality is
+  integrated into existing screens.
+- LogEntryScreen.java and LogeExitScreen.java are console-based legacy classes.
+  The active guard workflow is in SwingDashboard.java.
+- FileHandler.java is extended by some handlers, not all. AdminFileHandler,
+  EntryFileHandler, and GateFileHandler handle their files directly.
+- Prepareentries.csv and Preparegates.csv are the active movement and gate files
+  according to src/utils/Constants.java. Unused empty entries.csv and gates.csv
+  files have been removed.
+- The interface uses Java Swing, not JavaFX. Unused resources/css folders are
+  not part of the delivered project.
+- Shared/final-integration labels mean the three manuals do not identify one
+  member as the original author of that file.
+
+
+
+
+
