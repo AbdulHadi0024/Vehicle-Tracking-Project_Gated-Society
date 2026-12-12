@@ -1,0 +1,4 @@
+gateId,gateName,location,status
+GATE-001,Main Gate,North Perimeter,ACTIVE
+GATE-002,Back Gate,South Perimeter,ACTIVE
+GATE-003,Third Gate,East Perimeter,ACTIVE
